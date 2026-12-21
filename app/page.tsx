@@ -20,16 +20,16 @@ export default function Home() {
         <section className="col-left-top">
           <h1 className="profile-name">Andreas Lorgen</h1>
           <div className="photo-row">
-            <div className="photo" aria-label="Photo placeholder">
-              <span>photo</span>
-              <small>[placeholder]</small>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="photo"
+              src="/profile.jpg"
+              alt="Andreas Lorgen"
+              width={170}
+              height={170}
+            />
             <div className="photo-side">
-              <p className="status">
-                &ldquo;Writing things down so I can find out if I believe them.&rdquo;
-                <br />
-                <span className="ph">[status line placeholder]</span>
-              </p>
+              <p className="status">&ldquo;rockstar-ing&rdquo;</p>
               <p>
                 Online Now!
                 <span className="online-dot" aria-hidden />
@@ -71,7 +71,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Right column: network banner, essays, blurbs */}
+        {/* Right column: network banner, essays, favorites */}
         <section className="col-right">
           <div className="box network">
             <b>Andreas is in your extended network</b>
@@ -95,51 +95,43 @@ export default function Home() {
             <p className="essays-foot">[View All Essays] &middot; {essays.length} posted</p>
           </div>
 
-          <div className="box blurbs" id="philosophy">
-            <h2 className="box-head orange">Andreas&apos;s Blurbs</h2>
-            <h3>My Philosophy:</h3>
-            <p className="ph">
-              [Placeholder: a short statement of what Andreas believes and how he
-              thinks. Two or three plain sentences. Something like what he&apos;d
-              say if a stranger asked what he&apos;s trying to do and why.]
-            </p>
-            <p className="ph">
-              [Placeholder: a second paragraph, optional. The principle he comes
-              back to most, said once, without decoration.]
-            </p>
-          </div>
-        </section>
-
-        {/* Left column, bottom: music, favorites */}
-        <section className="col-left-bottom">
-          <div className="box music" id="music">
-            <h2 className="box-head blue">Andreas&apos;s Music</h2>
-            <MusicPlayer />
-            <p className="ph music-note">
-              [Placeholder: a line about the music he makes, and a link to where
-              it lives.]
-            </p>
-          </div>
-
           <div className="box interests" id="favorites">
-            <h2 className="box-head blue">Andreas&apos;s Favorites</h2>
+            <h2 className="box-head blue">Andreas&apos;s Interests</h2>
             <table>
               <tbody>
                 <tr>
+                  <th>Currently listening</th>
+                  <td>
+                    Malcolm Todd, Dominic Fike, Steve Lacy, and your dad&apos;s
+                    favorite band from the 80s
+                  </td>
+                </tr>
+                <tr>
                   <th>Books</th>
-                  <td className="ph">[book], [book], [book], [book]</td>
+                  <td>The Name of the Wind, Never Let Me Go</td>
                 </tr>
                 <tr>
                   <th>Movies</th>
-                  <td className="ph">[movie], [movie], [movie], [movie]</td>
-                </tr>
-                <tr>
-                  <th>Apps</th>
-                  <td className="ph">[app], [app], [app], [app]</td>
+                  <td>
+                    The Prestige, Hunt for the Wilderpeople, Parasite, Jojo Rabbit,
+                    Good Will Hunting, The Social Network, Memento, Catch Me If You
+                    Can, Eternal Sunshine of the Spotless Mind, Moneyball
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
+
+        </section>
+
+        {/* Left column, bottom: music */}
+        <section className="col-left-bottom">
+          <div className="box music" id="music">
+            <h2 className="box-head blue">Andreas&apos;s Music</h2>
+            <MusicPlayer />
+            <p className="music-note">Coming soon.</p>
+          </div>
+
         </section>
       </main>
       <footer className="site-footer">
