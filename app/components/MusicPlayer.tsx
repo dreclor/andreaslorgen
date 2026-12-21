@@ -1,4 +1,4 @@
-// Disabled player until his music is ready.
+// Disabled player until the music is ready.
 export default function MusicPlayer() {
   return (
     <div className="player" aria-disabled="true">

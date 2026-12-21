@@ -15,7 +15,7 @@ export default function Header() {
         <div className="navbar-inner">
           <Link href="/">Home</Link> | <Link href="/#essays">Essays</Link> |{" "}
           <Link href="/#music">Music</Link> |{" "}
-          <Link href="/#favorites">Interests</Link> |{" "}
+          <Link href="/#favorites">Favorites</Link> |{" "}
           <a href="mailto:aclorgen@gmail.com">Contact</a>
         </div>
       </nav>

@@ -1,6 +1,25 @@
 import Link from "next/link";
 import Header from "./components/Header";
 import MusicPlayer from "./components/MusicPlayer";
+import CoverGrid, { type Cover } from "./components/CoverGrid";
+
+const books: Cover[] = [
+  { title: "The Name of the Wind", by: "Patrick Rothfuss", src: "/covers/name-of-the-wind.jpg" },
+  { title: "Never Let Me Go", by: "Kazuo Ishiguro", src: "/covers/never-let-me-go.jpg" },
+];
+
+const movies: Cover[] = [
+  ["The Prestige", "the-prestige"],
+  ["Hunt for the Wilderpeople", "hunt-for-the-wilderpeople"],
+  ["Parasite", "parasite"],
+  ["Jojo Rabbit", "jojo-rabbit"],
+  ["Good Will Hunting", "good-will-hunting"],
+  ["The Social Network", "the-social-network"],
+  ["Memento", "memento"],
+  ["Catch Me If You Can", "catch-me-if-you-can"],
+  ["Eternal Sunshine of the Spotless Mind", "eternal-sunshine"],
+  ["Moneyball", "moneyball"],
+].map(([title, slug]) => ({ title, src: `/covers/${slug}.jpg` }));
 import { formatDate, getEssays } from "@/lib/essays";
 
 export default function Home() {
@@ -16,7 +35,7 @@ export default function Home() {
     <>
       <Header />
       <main className="profile">
-        {/* Left column, top: name, photo, status, contact */}
+        {/* Left column: name, photo, status, contact, listening */}
         <section className="col-left-top">
           <h1 className="profile-name">Andreas Lorgen</h1>
           <div className="photo-row">
@@ -47,7 +66,7 @@ export default function Home() {
           </p>
 
           <div className="box contact" id="contact">
-            <h2 className="box-head blue">Contacting Andreas</h2>
+            <h2 className="box-head blue">Contact Me</h2>
             <div className="contact-grid">
               <a href="mailto:aclorgen@gmail.com">
                 <span className="ico">✉</span> Send Message
@@ -59,26 +78,35 @@ export default function Home() {
                 <span className="ico">★</span> Follow on Instagram
               </a>
               <a href="#essays">
-                <span className="ico">¶</span> Read His Essays
+                <span className="ico">¶</span> Read My Essays
               </a>
             </div>
           </div>
 
-          <div className="box url-box">
-            <b>Andreas&apos;s URL:</b>
-            <br />
-            http://andreaslorgen.com/
+          <div className="box interests" id="listening">
+            <h2 className="box-head blue">My Interests</h2>
+            <table>
+              <tbody>
+                <tr>
+                  <th>Currently listening</th>
+                  <td>
+                    Malcolm Todd, Dominic Fike, Steve Lacy, and your dad&apos;s
+                    favorite band from the 80s
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
-        {/* Right column: network banner, essays, favorites */}
+        {/* Right column: network banner, essays, music */}
         <section className="col-right">
           <div className="box network">
-            <b>Andreas is in your extended network</b>
+            <b>You&apos;re in my extended network</b>
           </div>
 
           <div className="box essays" id="essays">
-            <h2 className="box-head orange">Andreas&apos;s Latest Essays</h2>
+            <h2 className="box-head orange">My Latest Essays</h2>
             <ol className="essay-list">
               {essays.map((e) => (
                 <li key={e.slug}>
@@ -95,43 +123,34 @@ export default function Home() {
             <p className="essays-foot">[View All Essays] &middot; {essays.length} posted</p>
           </div>
 
+          <div className="box music" id="music">
+            <h2 className="box-head blue">My Music</h2>
+            <MusicPlayer />
+            <p className="music-note">Coming soon.</p>
+          </div>
+        </section>
+
+        {/* Full width: favorite books and movies */}
+        <section className="col-full">
           <div className="box interests" id="favorites">
-            <h2 className="box-head blue">Andreas&apos;s Interests</h2>
+            <h2 className="box-head blue">My Favorite Books &amp; Movies</h2>
             <table>
               <tbody>
                 <tr>
-                  <th>Currently listening</th>
-                  <td>
-                    Malcolm Todd, Dominic Fike, Steve Lacy, and your dad&apos;s
-                    favorite band from the 80s
-                  </td>
-                </tr>
-                <tr>
                   <th>Books</th>
-                  <td>The Name of the Wind, Never Let Me Go</td>
+                  <td>
+                    <CoverGrid items={books} label="Books" />
+                  </td>
                 </tr>
                 <tr>
                   <th>Movies</th>
                   <td>
-                    The Prestige, Hunt for the Wilderpeople, Parasite, Jojo Rabbit,
-                    Good Will Hunting, The Social Network, Memento, Catch Me If You
-                    Can, Eternal Sunshine of the Spotless Mind, Moneyball
+                    <CoverGrid items={movies} label="Movies" />
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-
-        </section>
-
-        {/* Left column, bottom: music */}
-        <section className="col-left-bottom">
-          <div className="box music" id="music">
-            <h2 className="box-head blue">Andreas&apos;s Music</h2>
-            <MusicPlayer />
-            <p className="music-note">Coming soon.</p>
-          </div>
-
         </section>
       </main>
       <footer className="site-footer">

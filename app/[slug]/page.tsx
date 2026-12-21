@@ -33,7 +33,7 @@ export default async function EssayPage({
     <>
       <Header />
       <div className="essay-crumb">
-        <Link href="/">&larr; back to Andreas&apos;s profile</Link>
+        <Link href="/">&larr; back to my profile</Link>
       </div>
       <article className="essay">
         <h1>{essay.title}</h1>
