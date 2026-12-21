@@ -354,3 +354,6 @@ a:hover { text-decoration: underline; color: #cc0000; }
   cursor: pointer;
 }
 .lightbox-close:focus-visible { outline: 2px solid #003399; outline-offset: 1px; }
+
+.listening { border: 1px solid #6699cc; }
+.listening p { margin: 0; padding: 8px; line-height: 1.5; }

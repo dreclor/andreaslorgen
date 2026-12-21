@@ -49,10 +49,6 @@ export default function Home() {
             />
             <div className="photo-side">
               <p className="status">&ldquo;rockstar-ing&rdquo;</p>
-              <p>
-                Online Now!
-                <span className="online-dot" aria-hidden />
-              </p>
               <p className="muted">
                 Last Login:
                 <br />
@@ -83,27 +79,17 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="box interests" id="listening">
-            <h2 className="box-head blue">My Interests</h2>
-            <table>
-              <tbody>
-                <tr>
-                  <th>Currently listening</th>
-                  <td>
-                    Malcolm Todd, Dominic Fike, Steve Lacy, and your dad&apos;s
-                    favorite band from the 80s
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="box listening" id="listening">
+            <h2 className="box-head blue">Currently listening to</h2>
+            <p>
+              Malcolm Todd, Dominic Fike, Steve Lacy, and your dad&apos;s favorite
+              band from the 80s
+            </p>
           </div>
         </section>
 
-        {/* Right column: network banner, essays, music */}
+        {/* Right column: essays, music */}
         <section className="col-right">
-          <div className="box network">
-            <b>You&apos;re in my extended network</b>
-          </div>
 
           <div className="box essays" id="essays">
             <h2 className="box-head orange">My Latest Essays</h2>
@@ -126,7 +112,6 @@ export default function Home() {
           <div className="box music" id="music">
             <h2 className="box-head blue">My Music</h2>
             <MusicPlayer />
-            <p className="music-note">Coming soon.</p>
           </div>
         </section>
 

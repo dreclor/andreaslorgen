@@ -8,7 +8,6 @@ export default function Header() {
           <Link href="/" className="logo">
             andreaslorgen<span>.com</span>
           </Link>
-          <span className="tagline">a place for essays</span>
         </div>
       </div>
       <nav className="navbar">
