@@ -6,6 +6,14 @@ import CoverGrid, { type Cover } from "./components/CoverGrid";
 const books: Cover[] = [
   { title: "The Name of the Wind", by: "Patrick Rothfuss", src: "/covers/name-of-the-wind.jpg" },
   { title: "Never Let Me Go", by: "Kazuo Ishiguro", src: "/covers/never-let-me-go.jpg" },
+  { title: "An Abundance of Katherines", by: "John Green", src: "/covers/an-abundance-of-katherines.jpg" },
+  { title: "When Breath Becomes Air", by: "Paul Kalanithi", src: "/covers/when-breath-becomes-air.jpg" },
+  { title: "Looking for Alaska", by: "John Green", src: "/covers/looking-for-alaska.jpg" },
+  { title: "Ender's Game", by: "Orson Scott Card", src: "/covers/enders-game.jpg" },
+  { title: "Beautiful Boy", by: "David Sheff", src: "/covers/beautiful-boy.jpg" },
+  { title: "Legend", by: "Marie Lu", src: "/covers/legend.jpg" },
+  { title: "The Martian", by: "Andy Weir", src: "/covers/the-martian.jpg" },
+  { title: "A Game of Thrones", by: "George R. R. Martin", src: "/covers/a-game-of-thrones.jpg" },
 ];
 
 const movies: Cover[] = [
