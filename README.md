@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# andreaslorgen.com
 
-## Getting Started
-
-First, run the development server:
+Personal site: a 2006-style profile page with essays at its center. Next.js (App Router), statically generated, deployed on Vercel.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publishing an essay
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Add `essays/<slug>.md`; it shows up on the homepage and at `/<slug>`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```markdown
+---
+title: My essay
+date: 2026-12-21
+thanks: "Name and Name"   # optional: "Thanks to … for reading drafts of this."
+draft: true               # optional: hides it
+---
 
-## Learn More
+Text in Markdown. Footnotes work: like this.[^1]
 
-To learn more about Next.js, take a look at the following resources:
+[^1]: The footnote.
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Locked (password-protected) essays
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This repo is public, so a locked essay's text never goes into it. The Markdown lives outside
+the repo in a private folder (default `~/andreaslorgen-private`), and only an encrypted copy is
+committed.
 
-## Deploy on Vercel
+1. Put the essay in the private folder with `locked: true` (and optionally `slug:`) in its frontmatter.
+2. Put the password in `.essay-password` in that folder (one line; never commit it).
+3. Run `npm run lock`. It renders each locked essay and writes `locked/<slug>.json`
+   (AES-256-GCM, key from PBKDF2-SHA256 with a random salt and IV). It also deletes
+   JSON for essays that are no longer locked.
+4. Commit `locked/<slug>.json` and deploy.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`/<slug>` then shows a password box and decrypts in the browser. Locked essays aren't listed on
+the homepage and are marked `noindex`. Readers stay unlocked for the rest of their browser
+session. To change the password, edit `.essay-password` and run `npm run lock` again.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Options: `ESSAYS_PRIVATE_DIR=/path/to/folder` and `ESSAY_PASSWORD_FILE=/path/to/file`.
+
+### Unlocking (making it public)
+
+1. Move the `.md` from the private folder into `essays/` and remove `locked: true`.
+2. Delete `locked/<slug>.json` (or run `npm run lock`, which removes it).
+3. Commit and deploy.
+
+`archive/` holds the previous version of the site, for reference.

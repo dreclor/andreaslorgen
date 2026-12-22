@@ -364,3 +364,27 @@ a:hover { text-decoration: underline; color: #cc0000; }
   font-weight: bold;
   color: #555;
 }
+
+/* ---------- Locked essay ---------- */
+.locked-box { border: 1px solid #6699cc; max-width: 420px !important; margin-top: 30px; }
+.locked-box form { padding: 10px 12px 14px; }
+.locked-box p { margin: 0 0 10px; }
+.locked-box label { font-weight: bold; display: block; margin-bottom: 4px; }
+.locked-row { display: flex; gap: 6px; }
+.locked-row input {
+  flex: 1;
+  min-width: 0;
+  font: 12px Verdana, sans-serif;
+  padding: 3px 4px;
+  border: 1px solid #7f9db9;
+}
+.locked-row button {
+  font: bold 11px Verdana, sans-serif;
+  padding: 3px 10px;
+  background: linear-gradient(#fff, #dcdcdc);
+  border: 1px solid #707070;
+  cursor: pointer;
+}
+.locked-row button:disabled { cursor: default; color: #888; }
+.locked-error { color: #cc0000; font-weight: bold; margin: 8px 0 0 !important; }
+.essay-body > p:first-child:has(> em:only-child) { font-size: 16px; color: #555; padding-bottom: 1.1em; border-bottom: 1px dotted #ccc; }

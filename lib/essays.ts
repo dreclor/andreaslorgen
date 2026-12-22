@@ -1,21 +1,12 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { unified } from "unified";
-import remarkParse from "remark-parse";
-import remarkGfm from "remark-gfm";
-import remarkRehype from "remark-rehype";
-import rehypeStringify from "rehype-stringify";
+import { renderMarkdown, toDateString } from "./markdown.mjs";
 
 const DIR = path.join(process.cwd(), "essays");
 
 export type EssayMeta = { slug: string; title: string; date: string };
 export type Essay = EssayMeta & { html: string; thanks?: string };
-
-function toDateString(d: unknown): string {
-  if (d instanceof Date) return d.toISOString().slice(0, 10);
-  return String(d ?? "");
-}
 
 export function getEssays(): EssayMeta[] {
   if (!fs.existsSync(DIR)) return [];
@@ -28,10 +19,10 @@ export function getEssays(): EssayMeta[] {
         slug: f.replace(/\.md$/, ""),
         title: String(data.title ?? f),
         date: toDateString(data.date),
-        draft: Boolean(data.draft),
+        hidden: Boolean(data.draft) || Boolean(data.locked),
       };
     })
-    .filter((e) => !e.draft)
+    .filter((e) => !e.hidden)
     .map(({ slug, title, date }) => ({ slug, title, date }))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
@@ -40,15 +31,8 @@ export async function getEssay(slug: string): Promise<Essay | null> {
   const file = path.join(DIR, `${slug}.md`);
   if (!/^[a-z0-9-]+$/.test(slug) || !fs.existsSync(file)) return null;
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
-  if (data.draft) return null;
-  const html = String(
-    await unified()
-      .use(remarkParse)
-      .use(remarkGfm)
-      .use(remarkRehype)
-      .use(rehypeStringify)
-      .process(content)
-  );
+  if (data.draft || data.locked) return null;
+  const html = await renderMarkdown(content);
   return {
     slug,
     title: String(data.title),
