@@ -43,7 +43,7 @@ export default function Home() {
     <>
       <Header />
       <main className="profile">
-        {/* Left column: name, photo, status, contact, listening */}
+        {/* Left column: name, photo, status, contact */}
         <section className="col-left-top">
           <h1 className="profile-name">Andreas Lorgen</h1>
           <div className="photo-row">
@@ -87,39 +87,47 @@ export default function Home() {
             </div>
           </div>
 
+        </section>
+
+        {/* Right column: essays, music, listening */}
+        <section className="col-right">
+
+          <div className="box essays" id="essays">
+            <h2 className="box-head orange">My Latest Essays</h2>
+            {essays.length === 0 ? (
+              <p className="essays-empty">First essay coming soon.</p>
+            ) : (
+              <>
+                <ol className="essay-list">
+                  {essays.map((e) => (
+                    <li key={e.slug}>
+                      <Link href={`/${e.slug}`} className="essay-title">
+                        {e.title}
+                      </Link>
+                      <span className="essay-date">{formatDate(e.date)}</span>
+                      <Link href={`/${e.slug}`} className="essay-more">
+                        (read)
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+                <p className="essays-foot">
+                  {essays.length} {essays.length === 1 ? "essay" : "essays"} posted
+                </p>
+              </>
+            )}
+          </div>
+
+          <div className="box music" id="music">
+            <h2 className="box-head blue">My Music</h2>
+            <MusicPlayer />
+          </div>
           <div className="box listening" id="listening">
             <h2 className="box-head blue">Currently listening to</h2>
             <p>
               Malcolm Todd, Dominic Fike, Steve Lacy, and your dad&apos;s favorite
               band from the 80s
             </p>
-          </div>
-        </section>
-
-        {/* Right column: essays, music */}
-        <section className="col-right">
-
-          <div className="box essays" id="essays">
-            <h2 className="box-head orange">My Latest Essays</h2>
-            <ol className="essay-list">
-              {essays.map((e) => (
-                <li key={e.slug}>
-                  <Link href={`/${e.slug}`} className="essay-title">
-                    {e.title}
-                  </Link>
-                  <span className="essay-date">{formatDate(e.date)}</span>
-                  <Link href={`/${e.slug}`} className="essay-more">
-                    (read)
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <p className="essays-foot">[View All Essays] &middot; {essays.length} posted</p>
-          </div>
-
-          <div className="box music" id="music">
-            <h2 className="box-head blue">My Music</h2>
-            <MusicPlayer />
           </div>
         </section>
 

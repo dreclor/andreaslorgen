@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Andreas Lorgen",
-  description: "Essays by Andreas Lorgen.",
+  description: "My essays, music, and favorite books and movies.",
 };
 
 export default function RootLayout({

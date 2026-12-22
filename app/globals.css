@@ -357,3 +357,10 @@ a:hover { text-decoration: underline; color: #cc0000; }
 
 .listening { border: 1px solid #6699cc; }
 .listening p { margin: 0; padding: 8px; line-height: 1.5; }
+.essays-empty {
+  margin: 0;
+  padding: 22px 12px 24px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #555;
+}

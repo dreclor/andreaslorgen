@@ -18,6 +18,7 @@ function toDateString(d: unknown): string {
 }
 
 export function getEssays(): EssayMeta[] {
+  if (!fs.existsSync(DIR)) return [];
   return fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".md"))
