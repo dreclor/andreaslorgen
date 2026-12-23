@@ -78,7 +78,7 @@ export default function Home() {
               <a href="https://www.linkedin.com/in/andreascannonlorgen" target="_blank" rel="noreferrer">
                 <span className="ico">+</span> Add on LinkedIn
               </a>
-              <a href="https://www.instagram.com/heyitsandreas" target="_blank" rel="noreferrer">
+              <a href="https://www.instagram.com/andreascannonlorgen" target="_blank" rel="noreferrer">
                 <span className="ico">★</span> Follow on Instagram
               </a>
               <a href="#essays">
@@ -157,7 +157,7 @@ export default function Home() {
       <footer className="site-footer">
         <a href="mailto:aclorgen@gmail.com">Contact</a> |{" "}
         <a href="https://www.linkedin.com/in/andreascannonlorgen">LinkedIn</a> |{" "}
-        <a href="https://www.instagram.com/heyitsandreas">Instagram</a>
+        <a href="https://www.instagram.com/andreascannonlorgen">Instagram</a>
         <br />© 2026 andreaslorgen.com
       </footer>
     </>
