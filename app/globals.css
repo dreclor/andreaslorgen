@@ -19,12 +19,10 @@ a:hover { text-decoration: underline; color: #cc0000; }
 
 /* ---------- Header ---------- */
 .topbar { background: #003399; border-bottom: 1px solid #001a66; }
-.topbar-inner, .navbar-inner {
+.topbar-inner {
   max-width: 800px;
   margin: 0 auto;
   padding: 0 10px;
-}
-.topbar-inner {
   height: 46px;
   display: flex;
   align-items: center;
@@ -39,11 +37,7 @@ a:hover { text-decoration: underline; color: #cc0000; }
 }
 .logo span { color: #99ccff; font-weight: normal; }
 .logo:hover { color: #fff; text-decoration: none; }
-.tagline { color: #b8d0ff; font-size: 10px; }
-.navbar { background: #6699cc; border-bottom: 1px solid #336699; }
-.navbar-inner { padding-top: 4px; padding-bottom: 4px; color: #fff; font-size: 10px; }
-.navbar a { color: #fff; font-weight: bold; padding: 0 3px; }
-.navbar a:hover { color: #fff; }
+.navbar { background: #6699cc; border-bottom: 1px solid #336699; height: 22px; }
 
 /* ---------- Profile layout ---------- */
 .profile {
@@ -54,18 +48,22 @@ a:hover { text-decoration: underline; color: #cc0000; }
   display: grid;
   grid-template-columns: 300px 1fr;
   grid-template-areas:
-    "lt r"
-    "fav fav";
+    "profile main"
+    "contact listening"
+    "favorites favorites";
+  align-items: start;
   column-gap: 20px;
 }
-.col-left-top { grid-area: lt; }
-.col-full { grid-area: fav; margin-top: 4px; }
-.col-full .box { margin-bottom: 0; }
-.col-right { grid-area: r; }
+.area-profile { grid-area: profile; }
+.area-main { grid-area: main; }
+.area-contact { grid-area: contact; }
+.area-listening { grid-area: listening; }
+.area-favorites { grid-area: favorites; margin-top: 4px; }
+.area-favorites .box { margin-bottom: 0; }
 
 .profile-name { font-size: 16px; font-weight: bold; margin: 0 0 6px; }
 
-.photo-row { display: flex; gap: 10px; }
+.photo-row { display: flex; gap: 10px; margin-bottom: 12px; }
 .photo {
   width: 170px;
   height: 170px;
@@ -85,7 +83,6 @@ a:hover { text-decoration: underline; color: #cc0000; }
   border: 1px solid #1a8f1a;
   vertical-align: -1px;
 }
-.view-my { margin: 8px 0 12px; }
 
 /* ---------- Boxes ---------- */
 .box { margin-bottom: 12px; }
@@ -101,8 +98,7 @@ a:hover { text-decoration: underline; color: #cc0000; }
 .contact { border: 1px solid #6699cc; }
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px 8px;
+  gap: 7px;
   padding: 8px;
 }
 .contact-grid a { font-weight: bold; display: flex; align-items: center; gap: 5px; }
@@ -265,12 +261,10 @@ a:hover { text-decoration: underline; color: #cc0000; }
 @media (max-width: 720px) {
   .profile {
     grid-template-columns: 1fr;
-    grid-template-areas: "lt" "r" "fav";
+    grid-template-areas: "profile" "contact" "main" "listening" "favorites";
   }
   .photo { width: 140px; height: 140px; }
-  .tagline { display: none; }
-  .navbar-inner { line-height: 1.8; }
-  .essay { padding: 16px 16px 40px; }
+    .essay { padding: 16px 16px 40px; }
   .essay h1 { font-size: 23px; }
   .essay-body { font-size: 18px; }
   .interests th { width: 64px; }

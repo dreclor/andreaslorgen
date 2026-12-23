@@ -43,8 +43,8 @@ export default function Home() {
     <>
       <Header />
       <main className="profile">
-        {/* Left column: name, photo, status, contact */}
-        <section className="col-left-top">
+        {/* Row 1, left: name, photo, status */}
+        <section className="area-profile">
           <h1 className="profile-name">Andreas Lorgen</h1>
           <div className="photo-row">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -56,7 +56,7 @@ export default function Home() {
               height={170}
             />
             <div className="photo-side">
-              <p className="status">&ldquo;rockstar-ing&rdquo;</p>
+              <p className="status">&ldquo;contemplating&rdquo;</p>
               <p className="muted">
                 Last Login:
                 <br />
@@ -64,35 +64,11 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <p className="view-my">
-            <b>View My:</b> <Link href="#essays">Essays</Link> |{" "}
-            <Link href="#music">Music</Link>
-          </p>
-
-          <div className="box contact" id="contact">
-            <h2 className="box-head blue">Contact Me</h2>
-            <div className="contact-grid">
-              <a href="mailto:aclorgen@gmail.com">
-                <span className="ico">✉</span> Send Message
-              </a>
-              <a href="https://www.linkedin.com/in/andreascannonlorgen" target="_blank" rel="noreferrer">
-                <span className="ico">+</span> Add on LinkedIn
-              </a>
-              <a href="https://www.instagram.com/andreascannonlorgen" target="_blank" rel="noreferrer">
-                <span className="ico">★</span> Follow on Instagram
-              </a>
-              <a href="#essays">
-                <span className="ico">¶</span> Read My Essays
-              </a>
-            </div>
-          </div>
-
         </section>
 
-        {/* Right column: essays, music, listening */}
-        <section className="col-right">
-
-          <div className="box essays" id="essays">
+        {/* Row 1, right: essays, music */}
+        <section className="area-main">
+          <div className="box essays">
             <h2 className="box-head orange">My Latest Essays</h2>
             {essays.length === 0 ? (
               <p className="essays-empty">First essay coming soon.</p>
@@ -118,11 +94,31 @@ export default function Home() {
             )}
           </div>
 
-          <div className="box music" id="music">
+          <div className="box music">
             <h2 className="box-head blue">My Music</h2>
             <MusicPlayer />
           </div>
-          <div className="box listening" id="listening">
+        </section>
+
+        {/* Row 2: contact and listening, tops aligned by the shared grid row */}
+        <section className="area-contact">
+          <div className="box contact">
+            <h2 className="box-head blue">Contact Me</h2>
+            <div className="contact-grid">
+              <a href="mailto:aclorgen@gmail.com">
+                <span className="ico">✉</span> Send Message
+              </a>
+              <a href="https://www.linkedin.com/in/andreascannonlorgen" target="_blank" rel="noreferrer">
+                <span className="ico">+</span> Add on LinkedIn
+              </a>
+              <a href="https://www.instagram.com/andreascannonlorgen" target="_blank" rel="noreferrer">
+                <span className="ico">★</span> Follow on Instagram
+              </a>
+            </div>
+          </div>
+        </section>
+        <section className="area-listening">
+          <div className="box listening">
             <h2 className="box-head blue">Currently listening to</h2>
             <p>
               Malcolm Todd, Dominic Fike, Steve Lacy, and your dad&apos;s favorite
@@ -131,9 +127,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Full width: favorite books and movies */}
-        <section className="col-full">
-          <div className="box interests" id="favorites">
+        {/* Row 3, full width: favorite books and movies */}
+        <section className="area-favorites">
+          <div className="box interests">
             <h2 className="box-head blue">My Favorite Books &amp; Movies</h2>
             <table>
               <tbody>
